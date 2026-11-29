@@ -33,7 +33,7 @@ catalog:
   "@types/react-dom": 19.3.0
   "@vitejs/plugin-react": 6.2.1
   jsdom: 31.0.0
-  mapbox-gl: 3.33.0
+  mapbox-gl: 3.34.2
   react: 19.3.0
   react-dom: 19.3.0
   react-doctor: 0.9.22
