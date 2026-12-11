@@ -4,7 +4,7 @@ import type { PlacesContextValue } from "@/contexts/PlacesContext/index.types";
 import { PlaceDetail } from "@/pages/Places/components/PlaceDetail";
 import type { Place } from "@/types/places.types";
 
-const JAVASCRIPT_SCHEME = /javascript/i;
+const JAVASCRIPT_SCHEME = /javascript/iu;
 
 const basePlace: Place = {
   brands: [],

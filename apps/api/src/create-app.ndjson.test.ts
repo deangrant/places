@@ -22,9 +22,9 @@ const VALID_SEARCH = {
   countryCode: "us",
 };
 
-const APPLICATION_JSON = /application\/json/;
-const APPLICATION_NDJSON = /application\/x-ndjson/;
-const UPSTREAM_UNAVAILABLE_TYPE = /\/upstream-unavailable$/;
+const APPLICATION_JSON = /application\/json/u;
+const APPLICATION_NDJSON = /application\/x-ndjson/u;
+const UPSTREAM_UNAVAILABLE_TYPE = /\/upstream-unavailable$/u;
 
 function httpTestConfig(overrides: Partial<ApiConfig> = {}): ApiConfig {
   return testConfig({

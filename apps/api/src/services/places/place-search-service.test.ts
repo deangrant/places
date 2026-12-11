@@ -12,10 +12,10 @@ import { PlaceOverpassPipeline } from "./place-overpass-pipeline-service.js";
 import type { IPlaceQueryBuilder } from "./place-query-builder-service.js";
 import { PlaceSearchService } from "./place-search-service.js";
 
-const WHAT_FILTER_ERROR = /category, brand, place name, or OSM tag/i;
-const GEO_FILTER_ERROR = /country, region, or city/i;
-const PARTIAL_TAG_ERROR = /both OSM tag key and value/i;
-const TIMEOUT_REMARK = /timed out/i;
+const WHAT_FILTER_ERROR = /category, brand, place name, or OSM tag/iu;
+const GEO_FILTER_ERROR = /country, region, or city/iu;
+const PARTIAL_TAG_ERROR = /both OSM tag key and value/iu;
+const TIMEOUT_REMARK = /timed out/iu;
 
 const baseCriteria: PlaceSearchCriteria = {
   brand: "Starbucks",

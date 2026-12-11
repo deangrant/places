@@ -1,5 +1,5 @@
-const TEL_SCHEME_PREFIX = /^tel:/i;
-const NON_DIGITS = /\D/g;
+const TEL_SCHEME_PREFIX = /^tel:/iu;
+const NON_DIGITS = /\D/gu;
 
 /**
  * Returns a safe `tel:` href for untrusted phone strings, or null.

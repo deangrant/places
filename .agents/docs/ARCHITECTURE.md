@@ -51,11 +51,11 @@ flowchart LR
 
 ## Monorepo packages
 
-| Package | Role |
-| ------- | ---- |
-| [`apps/web`](../../apps/web) | Vite React SPA: filters, map, results, geometry export UI |
-| [`apps/api`](../../apps/api) | Node HTTP BFF: validate, resolve area, query Overpass, stream progress, return DTOs |
-| [`packages/places-core`](../../packages/places-core) | Shared types, taxonomy, countries, Overpass constants, geometry helpers |
+| Package                                              | Role                                                                                |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| [`apps/web`](../../apps/web)                         | Vite React SPA: filters, map, results, geometry export UI                           |
+| [`apps/api`](../../apps/api)                         | Node HTTP BFF: validate, resolve area, query Overpass, stream progress, return DTOs |
+| [`packages/places-core`](../../packages/places-core) | Shared types, taxonomy, countries, Overpass constants, geometry helpers             |
 
 Build order: `places-core` → `api` → `web` (`pnpm build`).
 
@@ -104,29 +104,29 @@ flowchart TD
 
 Entry: [`apps/api/src/server.ts`](../../apps/api/src/server.ts) wires config, `createApiServices`, and `createRequestListener`.
 
-| Area | Path | Role |
-| ---- | ---- | ---- |
-| HTTP listener | [`create-app.ts`](../../apps/api/src/create-app.ts) | Routes, CORS, health, search/export handlers |
-| DI graph | [`create-services.ts`](../../apps/api/src/create-services.ts) | Nominatim, Overpass, pipeline, search, export |
-| Validation | [`validation/places-body.ts`](../../apps/api/src/validation/places-body.ts) | Allowlists and 422 field errors |
-| Geocoding | [`services/geocoding/nominatim-area-resolver-service.ts`](../../apps/api/src/services/geocoding/nominatim-area-resolver-service.ts) | Admin area → bbox / osm id |
-| Pipeline | [`services/places/place-overpass-pipeline-service.ts`](../../apps/api/src/services/places/place-overpass-pipeline-service.ts) | Assert filters → resolve → QL → query |
-| QL builder | [`place-query-builder-service.ts`](../../apps/api/src/services/places/place-query-builder-service.ts), [`retail-area-query-builder-service.ts`](../../apps/api/src/services/places/retail-area-query-builder-service.ts) | Criteria / retail tags → Overpass QL |
-| Normalizer | [`osm-place-normalizer-service.ts`](../../apps/api/src/services/places/osm-place-normalizer-service.ts) | OSM elements → `Place` |
-| Overpass client | [`services/overpass/overpass-http-client-service.ts`](../../apps/api/src/services/overpass/overpass-http-client-service.ts) | Timeouts, retries, mirror failover |
-| Search / export | `place-search-service.ts`, `place-geometry-export-service.ts`, `retail-area-*-service.ts` | Domain facades; retail enclosure for export |
-| Rate limit | [`http/rate-limit.ts`](../../apps/api/src/http/rate-limit.ts) | Per-IP token bucket + concurrency |
-| NDJSON | [`http/ndjson-progress.ts`](../../apps/api/src/http/ndjson-progress.ts) | Attempt / result / problem framing |
-| Errors | [`http/problem.ts`](../../apps/api/src/http/problem.ts), [`map-domain-error.ts`](../../apps/api/src/http/map-domain-error.ts) | RFC 9457 problem+json |
+| Area            | Path                                                                                                                                                                                                                     | Role                                          |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------- |
+| HTTP listener   | [`create-app.ts`](../../apps/api/src/create-app.ts)                                                                                                                                                                      | Routes, CORS, health, search/export handlers  |
+| DI graph        | [`create-services.ts`](../../apps/api/src/create-services.ts)                                                                                                                                                            | Nominatim, Overpass, pipeline, search, export |
+| Validation      | [`validation/places-body.ts`](../../apps/api/src/validation/places-body.ts)                                                                                                                                              | Allowlists and 422 field errors               |
+| Geocoding       | [`services/geocoding/nominatim-area-resolver-service.ts`](../../apps/api/src/services/geocoding/nominatim-area-resolver-service.ts)                                                                                      | Admin area → bbox / osm id                    |
+| Pipeline        | [`services/places/place-overpass-pipeline-service.ts`](../../apps/api/src/services/places/place-overpass-pipeline-service.ts)                                                                                            | Assert filters → resolve → QL → query         |
+| QL builder      | [`place-query-builder-service.ts`](../../apps/api/src/services/places/place-query-builder-service.ts), [`retail-area-query-builder-service.ts`](../../apps/api/src/services/places/retail-area-query-builder-service.ts) | Criteria / retail tags → Overpass QL          |
+| Normalizer      | [`osm-place-normalizer-service.ts`](../../apps/api/src/services/places/osm-place-normalizer-service.ts)                                                                                                                  | OSM elements → `Place`                        |
+| Overpass client | [`services/overpass/overpass-http-client-service.ts`](../../apps/api/src/services/overpass/overpass-http-client-service.ts)                                                                                              | Timeouts, retries, mirror failover            |
+| Search / export | `place-search-service.ts`, `place-geometry-export-service.ts`, `retail-area-*-service.ts`                                                                                                                                | Domain facades; retail enclosure for export   |
+| Rate limit      | [`http/rate-limit.ts`](../../apps/api/src/http/rate-limit.ts)                                                                                                                                                            | Per-IP token bucket + concurrency             |
+| NDJSON          | [`http/ndjson-progress.ts`](../../apps/api/src/http/ndjson-progress.ts)                                                                                                                                                  | Attempt / result / problem framing            |
+| Errors          | [`http/problem.ts`](../../apps/api/src/http/problem.ts), [`map-domain-error.ts`](../../apps/api/src/http/map-domain-error.ts)                                                                                            | RFC 9457 problem+json                         |
 
 Primary routes:
 
-| Method | Path | Purpose |
-| ------ | ---- | ------- |
-| `POST` | `/places/search` | Map search (JSON or NDJSON) |
-| `POST` | `/places/export` | Geometry export re-query |
-| `GET` | `/health/live` | Liveness |
-| `GET` | `/health/ready` | Readiness (process-level; upstreams not probed) |
+| Method | Path             | Purpose                                         |
+| ------ | ---------------- | ----------------------------------------------- |
+| `POST` | `/places/search` | Map search (JSON or NDJSON)                     |
+| `POST` | `/places/export` | Geometry export re-query                        |
+| `GET`  | `/health/live`   | Liveness                                        |
+| `GET`  | `/health/ready`  | Readiness (process-level; upstreams not probed) |
 
 ```mermaid
 flowchart TB
@@ -144,26 +144,26 @@ flowchart TB
 
 Composition root: [`apps/web/src/pages/Places/index.tsx`](../../apps/web/src/pages/Places/index.tsx) calls `createServices()`, then mounts `ServicesProvider` → `PlacesProvider` → `PlacesLayout`.
 
-| Area | Path | Role |
-| ---- | ---- | ---- |
-| Services | [`services/create-services.ts`](../../apps/web/src/services/create-services.ts) | `AppServices`: search, export, taxonomy |
-| HTTP | [`services/http/http-places-api-client.ts`](../../apps/web/src/services/http/http-places-api-client.ts) | BFF client; NDJSON framing |
-| Places state | [`contexts/PlacesContext/`](../../apps/web/src/contexts/PlacesContext/) | Criteria, places, loading, attempts, map, selection |
-| Services DI | [`contexts/ServicesContext/`](../../apps/web/src/contexts/ServicesContext/) | Injected ports |
-| Layout | [`pages/Places/PlacesLayout/`](../../apps/web/src/pages/Places/PlacesLayout/) | Filters + lazy map + panel |
-| Filters | [`pages/Places/components/SearchFilters/`](../../apps/web/src/pages/Places/components/SearchFilters/) | Hook + primary/advanced sections |
-| Map | [`pages/Places/components/MapView/`](../../apps/web/src/pages/Places/components/MapView/) | Mapbox GL clusters; lazy `ExportGeometryModal` |
-| Core UI | [`components/core/`](../../apps/web/src/components/core/) | Button, Input, Select, Modal, … |
-| Tokens | [`styles/global.css`](../../apps/web/src/styles/global.css) | Dark green Places theme (Sora) |
+| Area         | Path                                                                                                    | Role                                                |
+| ------------ | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| Services     | [`services/create-services.ts`](../../apps/web/src/services/create-services.ts)                         | `AppServices`: search, export, taxonomy             |
+| HTTP         | [`services/http/http-places-api-client.ts`](../../apps/web/src/services/http/http-places-api-client.ts) | BFF client; NDJSON framing                          |
+| Places state | [`contexts/PlacesContext/`](../../apps/web/src/contexts/PlacesContext/)                                 | Criteria, places, loading, attempts, map, selection |
+| Services DI  | [`contexts/ServicesContext/`](../../apps/web/src/contexts/ServicesContext/)                             | Injected ports                                      |
+| Layout       | [`pages/Places/PlacesLayout/`](../../apps/web/src/pages/Places/PlacesLayout/)                           | Filters + lazy map + panel                          |
+| Filters      | [`pages/Places/components/SearchFilters/`](../../apps/web/src/pages/Places/components/SearchFilters/)   | Hook + primary/advanced sections                    |
+| Map          | [`pages/Places/components/MapView/`](../../apps/web/src/pages/Places/components/MapView/)               | Mapbox GL clusters; lazy `ExportGeometryModal`      |
+| Core UI      | [`components/core/`](../../apps/web/src/components/core/)                                               | Button, Input, Select, Modal, …                     |
+| Tokens       | [`styles/global.css`](../../apps/web/src/styles/global.css)                                             | Dark green Places theme (Sora)                      |
 
 Context slices (prefer the narrow hook):
 
-| Hook | Concern |
-| ---- | ------- |
-| `usePlacesSearch` | Criteria, run/cancel, loading, error, places, attempts |
-| `usePlacesMap` | Camera and fit-bounds |
-| `usePlacesSelection` | Selected place |
-| `usePlaces` | Full context for layouts |
+| Hook                 | Concern                                                |
+| -------------------- | ------------------------------------------------------ |
+| `usePlacesSearch`    | Criteria, run/cancel, loading, error, places, attempts |
+| `usePlacesMap`       | Camera and fit-bounds                                  |
+| `usePlacesSelection` | Selected place                                         |
+| `usePlaces`          | Full context for layouts                               |
 
 ```mermaid
 flowchart TB
@@ -182,14 +182,14 @@ flowchart TB
 Barrel: [`packages/places-core/src/index.ts`](../../packages/places-core/src/index.ts).
 Consumers import the package; after source changes, rebuild `dist/`.
 
-| Area | Role |
-| ---- | ---- |
-| `types/places.types.ts` | `Place`, `PlaceSearchCriteria`, `PlaceSearchResult`, geocode/OSM shapes |
-| `CATEGORY_DEFINITIONS` + `CategoryTaxonomy` | Industry taxonomy; **first-match** labeling |
-| `COUNTRY_OPTIONS` | Full ISO 3166-1 alpha-2 list for the UI |
-| `OSM_TAG_KEY_ALLOWLIST` | Advanced tag keys |
-| Overpass / Nominatim constants | Endpoints, timeouts, retries, `RESULT_LIMIT` (2500) |
-| Geometry utils | Normalization / WKT helpers for export |
+| Area                                        | Role                                                                    |
+| ------------------------------------------- | ----------------------------------------------------------------------- |
+| `types/places.types.ts`                     | `Place`, `PlaceSearchCriteria`, `PlaceSearchResult`, geocode/OSM shapes |
+| `CATEGORY_DEFINITIONS` + `CategoryTaxonomy` | Industry taxonomy; **first-match** labeling                             |
+| `COUNTRY_OPTIONS`                           | Full ISO 3166-1 alpha-2 list for the UI                                 |
+| `OSM_TAG_KEY_ALLOWLIST`                     | Advanced tag keys                                                       |
+| Overpass / Nominatim constants              | Endpoints, timeouts, retries, `RESULT_LIMIT` (2500)                     |
+| Geometry utils                              | Normalization / WKT helpers for export                                  |
 
 Product rules that live here in spirit:
 
@@ -214,14 +214,14 @@ See [places-api-bff reference](../skills/places-api-bff/reference.md) for env an
 
 ## Hard invariants
 
-| Invariant | Why |
-| --------- | --- |
-| Browser never calls Nominatim or Overpass | Usage policy, CORS, and secrets stay on the server |
-| API is the sole OSM outbound client | One identity, one retry/failover story |
-| `places-core` has zero runtime deps | Shared contract stays portable and audit-small |
-| API uses Node builtins only (no Express/zod) | Same zero-dependency BFF posture |
-| Deploy web and API together | SPA casts co-versioned DTOs with light shape checks |
-| Do not fork DTO shapes across packages | Change types once in `places-core` |
+| Invariant                                    | Why                                                 |
+| -------------------------------------------- | --------------------------------------------------- |
+| Browser never calls Nominatim or Overpass    | Usage policy, CORS, and secrets stay on the server  |
+| API is the sole OSM outbound client          | One identity, one retry/failover story              |
+| `places-core` has zero runtime deps          | Shared contract stays portable and audit-small      |
+| API uses Node builtins only (no Express/zod) | Same zero-dependency BFF posture                    |
+| Deploy web and API together                  | SPA casts co-versioned DTOs with light shape checks |
+| Do not fork DTO shapes across packages       | Change types once in `places-core`                  |
 
 ## Errors and contracts (high level)
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { COUNTRY_OPTIONS } from "./countries.constants.js";
 
-const CODE_PATTERN = /^[A-Z]{2}$/;
+const CODE_PATTERN = /^[A-Z]{2}$/u;
 
 describe("COUNTRY_OPTIONS", () => {
   it("has at least 240 ISO alpha-2 entries", () => {

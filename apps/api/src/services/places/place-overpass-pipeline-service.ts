@@ -6,10 +6,8 @@ import type {
   PlaceSearchCriteria,
   SpatialScope,
 } from "places-core/places";
-import {
-  type IAreaResolver,
-  isFiniteBBox,
-} from "../geocoding/nominatim-area-resolver-service.js";
+import type { IAreaResolver } from "../geocoding/nominatim-area-resolver-service.js";
+import { isFiniteBBox } from "../geocoding/nominatim-area-resolver-service.js";
 import type { IOverpassClient } from "../overpass/overpass-http-client-service.js";
 import { describeOverpassRemark } from "../overpass/overpass-http-client-service.js";
 import type { IPlaceQueryBuilder } from "./place-query-builder-service.js";
@@ -46,36 +44,7 @@ export class PlaceOverpassPipeline {
    * @param criteria User filters.
    */
   assertHasFilters(criteria: PlaceSearchCriteria): void {
-    const key = criteria.osmTagKey?.trim() ?? "";
-    const value = criteria.osmTagValue?.trim() ?? "";
-    const hasKey = Boolean(key);
-    const hasValue = Boolean(value);
-    if (hasKey !== hasValue) {
-      throw new Error("Set both OSM tag key and value, or clear them.");
-    }
-    if (hasKey && !isAllowedOsmTagKey(key)) {
-      throw new Error(`Unsupported OSM tag key: ${key}`);
-    }
-    const hasCompleteOsmTag = hasKey && hasValue;
-
-    const hasWhat =
-      Boolean(criteria.categoryId) ||
-      Boolean(criteria.brand?.trim()) ||
-      Boolean(criteria.nameContains?.trim()) ||
-      hasCompleteOsmTag;
-    if (!hasWhat) {
-      throw new Error(
-        "Choose a category, brand, place name, or OSM tag before searching.",
-      );
-    }
-
-    const hasGeo =
-      Boolean(criteria.countryCode) ||
-      Boolean(criteria.region?.trim()) ||
-      Boolean(criteria.city?.trim());
-    if (!hasGeo) {
-      throw new Error("Set a country, region, or city before searching.");
-    }
+    assertPlaceSearchFilters.call(this, criteria);
   }
 
   /**
@@ -173,5 +142,42 @@ export class PlaceOverpassPipeline {
     }
 
     return response.elements;
+  }
+}
+
+/**
+ * Ensures the user provided at least one meaningful filter and a geography.
+ * @param criteria User filters.
+ */
+function assertPlaceSearchFilters(criteria: PlaceSearchCriteria): void {
+  const key = criteria.osmTagKey?.trim() ?? "";
+  const value = criteria.osmTagValue?.trim() ?? "";
+  const hasKey = Boolean(key);
+  const hasValue = Boolean(value);
+  if (hasKey !== hasValue) {
+    throw new Error("Set both OSM tag key and value, or clear them.");
+  }
+  if (hasKey && !isAllowedOsmTagKey(key)) {
+    throw new Error(`Unsupported OSM tag key: ${key}`);
+  }
+  const hasCompleteOsmTag = hasKey && hasValue;
+
+  const hasWhat =
+    Boolean(criteria.categoryId) ||
+    Boolean(criteria.brand?.trim()) ||
+    Boolean(criteria.nameContains?.trim()) ||
+    hasCompleteOsmTag;
+  if (!hasWhat) {
+    throw new Error(
+      "Choose a category, brand, place name, or OSM tag before searching.",
+    );
+  }
+
+  const hasGeo =
+    Boolean(criteria.countryCode) ||
+    Boolean(criteria.region?.trim()) ||
+    Boolean(criteria.city?.trim());
+  if (!hasGeo) {
+    throw new Error("Set a country, region, or city before searching.");
   }
 }

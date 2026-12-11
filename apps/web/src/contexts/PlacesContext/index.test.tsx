@@ -40,6 +40,20 @@ function makePlace(overrides: Partial<Place> & Pick<Place, "id">): Place {
   };
 }
 
+function PlacesTestWrapper({
+  children,
+  services,
+}: {
+  children: ReactNode;
+  services: AppServices;
+}) {
+  return (
+    <ServicesProvider services={services}>
+      <PlacesProvider>{children}</PlacesProvider>
+    </ServicesProvider>
+  );
+}
+
 function createWrapper(placeSearch: IPlaceSearchService) {
   const placeExport: IPlaceGeometryExporter = {
     exportByGeometry: vi.fn(() => Promise.resolve([])),
@@ -54,13 +68,9 @@ function createWrapper(placeSearch: IPlaceSearchService) {
       listTopCategories: () => [],
     },
   };
-  return function Wrapper({ children }: { children: ReactNode }) {
-    return (
-      <ServicesProvider services={services}>
-        <PlacesProvider>{children}</PlacesProvider>
-      </ServicesProvider>
-    );
-  };
+  return ({ children }: { children: ReactNode }) => (
+    <PlacesTestWrapper services={services}>{children}</PlacesTestWrapper>
+  );
 }
 
 describe("PlacesProvider", () => {

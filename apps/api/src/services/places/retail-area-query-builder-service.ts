@@ -23,23 +23,31 @@ export class RetailAreaQueryBuilder implements IRetailAreaQueryBuilder {
    * @param scope Resolved admin area and/or bounding box.
    */
   build(scope: SpatialScope): string {
-    const spatial = formatSpatialFilter(scope);
-    const unionBody = RETAIL_AREA_TAG_SELECTORS.map(
-      (tag) =>
-        `  wr["${escapeOverpass(tag.key)}"="${escapeOverpass(tag.value)}"]${spatial};`,
-    ).join("\n");
-
-    return [
-      `[out:json][timeout:${OVERPASS_TIMEOUT_SECONDS}];`,
-      formatAreaPreamble(scope),
-      "(",
-      unionBody,
-      ");",
-      `out geom ${RESULT_LIMIT};`,
-    ]
-      .filter(Boolean)
-      .join("\n");
+    return compileRetailAreaQuery.call(this, scope);
   }
+}
+
+/**
+ * Compiles a geom query for retail landuse and mall polygons in scope.
+ * @param scope Resolved admin area and/or bounding box.
+ */
+function compileRetailAreaQuery(scope: SpatialScope): string {
+  const spatial = formatSpatialFilter(scope);
+  const unionBody = RETAIL_AREA_TAG_SELECTORS.map(
+    (tag) =>
+      `  wr["${escapeOverpass(tag.key)}"="${escapeOverpass(tag.value)}"]${spatial};`,
+  ).join("\n");
+
+  return [
+    `[out:json][timeout:${OVERPASS_TIMEOUT_SECONDS}];`,
+    formatAreaPreamble(scope),
+    "(",
+    unionBody,
+    ");",
+    `out geom ${RESULT_LIMIT};`,
+  ]
+    .filter(Boolean)
+    .join("\n");
 }
 
 /**
@@ -89,5 +97,5 @@ function formatSpatialFilter(scope: SpatialScope): string {
  * @param value Raw filter value.
  */
 function escapeOverpass(value: string): string {
-  return value.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+  return value.replace(/\\/gu, "\\\\").replace(/"/gu, '\\"');
 }

@@ -19,12 +19,12 @@ Lookup tables, problem `type`s, and env vars: [reference.md](reference.md).
 
 Keywords in this document:
 
-| Keyword | Meaning |
-| --- | --- |
-| **must** | Required. Do not deviate. |
-| **must not** | Forbidden. |
-| **should** | Strongly preferred unless a reviewer agrees otherwise. |
-| **may** | Optional. |
+| Keyword      | Meaning                                                |
+| ------------ | ------------------------------------------------------ |
+| **must**     | Required. Do not deviate.                              |
+| **must not** | Forbidden.                                             |
+| **should**   | Strongly preferred unless a reviewer agrees otherwise. |
+| **may**      | Optional.                                              |
 
 Use together with:
 
@@ -53,13 +53,13 @@ Conflict rule: HTTP/BFF contract rules come from this skill; TypeScript module d
 
 ## 2. Dependencies (zero third-party by default)
 
-| Area | Rule |
-| ---- | ---- |
-| `packages/places-core` | **Must** have zero runtime dependencies |
-| `apps/api` | **Must** use Node builtins (`node:http`, `node:url`, `fetch`, `AbortSignal`, etc.) |
-| Web HTTP adapters | **Must** use existing `fetch`; **must not** add axios/ky/openapi clients |
-| Validation | Type guards / allowlists — **must not** add zod/valibot/yup |
-| Rate limiting | In-process token bucket with Node builtins only (see §13) |
+| Area                   | Rule                                                                               |
+| ---------------------- | ---------------------------------------------------------------------------------- |
+| `packages/places-core` | **Must** have zero runtime dependencies                                            |
+| `apps/api`             | **Must** use Node builtins (`node:http`, `node:url`, `fetch`, `AbortSignal`, etc.) |
+| Web HTTP adapters      | **Must** use existing `fetch`; **must not** add axios/ky/openapi clients           |
+| Validation             | Type guards / allowlists — **must not** add zod/valibot/yup                        |
+| Rate limiting          | In-process token bucket with Node builtins only (see §13)                          |
 
 The web client **may** cast success JSON to `places-core` DTOs under the
 monorepo co-versioning contract (optional light shape checks only). Full

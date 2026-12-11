@@ -30,10 +30,10 @@ export const PLACE_CSV_COLUMNS = [
   PLACE_CSV_TAGS_COLUMN,
 ] as const;
 
-const CSV_ESCAPE_PATTERN = /[",\n\r]/;
+const CSV_ESCAPE_PATTERN = /[",\n\r]/u;
 
 /** Cells that spreadsheets may treat as formulas (OWASP CSV injection). */
-const CSV_FORMULA_RISK_PATTERN = /^([\t\r]|[ \t\r]*[=+\-@])/;
+const CSV_FORMULA_RISK_PATTERN = /^(?<prefix>[\t\r]|[ \t\r]*[=+\-@])/u;
 
 /** OSM keys already represented by dedicated CSV columns (omitted from `tags`). */
 const TAGS_COLUMN_EXCLUDED_KEYS = new Set([

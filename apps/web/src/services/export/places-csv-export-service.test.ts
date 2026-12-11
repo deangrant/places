@@ -9,7 +9,7 @@ import {
 import type { Place } from "@/types/places.types";
 
 /** Unneutralized formula cell starting a field (CSV injection regression). */
-const UNPREFIXED_HYPERLINK_CELL = /(?:^|,)=HYPERLINK/;
+const UNPREFIXED_HYPERLINK_CELL = /(?:^|,)=HYPERLINK/u;
 
 function place(partial: Partial<Place> & Pick<Place, "id">): Place {
   return {

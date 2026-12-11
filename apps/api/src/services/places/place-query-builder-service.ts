@@ -55,7 +55,7 @@ export class PlaceQueryBuilder implements IPlaceQueryBuilder {
     scope: SpatialScope,
     outputMode: PlaceQueryOutputMode = "center",
   ): string {
-    const spatial = this.formatSpatialFilter(scope);
+    const spatial = formatSpatialFilter(scope);
     const filters = this.buildTagFilters(criteria);
 
     if (filters.length === 0) {
@@ -74,7 +74,7 @@ export class PlaceQueryBuilder implements IPlaceQueryBuilder {
 
     return [
       `[out:json][timeout:${OVERPASS_TIMEOUT_SECONDS}];`,
-      this.formatAreaPreamble(scope),
+      formatAreaPreamble(scope),
       "(",
       unionBody,
       ");",
@@ -85,56 +85,13 @@ export class PlaceQueryBuilder implements IPlaceQueryBuilder {
   }
 
   /**
-   * Emits an optional `area(...)` statement when an admin area is in scope.
-   * @param scope Resolved spatial scope.
-   */
-  private formatAreaPreamble(scope: SpatialScope): string {
-    if (typeof scope.areaId !== "number") {
-      return "";
-    }
-    if (!Number.isFinite(scope.areaId)) {
-      throw new Error("Spatial scope requires an area or bounding box.");
-    }
-    // Nominatim OSM ids become Overpass area ids with the standard offset.
-    return `area(${scope.areaId})->.searchArea;`;
-  }
-
-  /**
-   * Returns the Overpass spatial suffix for each statement.
-   * @param scope Resolved spatial scope.
-   */
-  private formatSpatialFilter(scope: SpatialScope): string {
-    if (typeof scope.areaId === "number") {
-      if (!Number.isFinite(scope.areaId)) {
-        throw new Error("Spatial scope requires an area or bounding box.");
-      }
-      return "(area.searchArea)";
-    }
-    if (scope.bbox) {
-      const { south, west, north, east } = scope.bbox;
-      if (
-        !(
-          Number.isFinite(south) &&
-          Number.isFinite(west) &&
-          Number.isFinite(north) &&
-          Number.isFinite(east)
-        )
-      ) {
-        throw new Error("Spatial scope requires an area or bounding box.");
-      }
-      return `(${south},${west},${north},${east})`;
-    }
-    throw new Error("Spatial scope requires an area or bounding box.");
-  }
-
-  /**
    * Expands criteria into Overpass selector strings (without spatial suffix).
    * @param criteria User filters.
    */
   private buildTagFilters(criteria: PlaceSearchCriteria): string[] {
-    const brandClause = this.formatBrandClause(criteria.brand);
-    const nameClause = this.formatNameClause(criteria.nameContains);
-    const osmTagClause = this.formatOsmTagClause(
+    const brandClause = formatBrandClause(criteria.brand);
+    const nameClause = formatNameClause(criteria.nameContains);
+    const osmTagClause = formatOsmTagClause(
       criteria.osmTagKey,
       criteria.osmTagValue,
     );
@@ -161,50 +118,93 @@ export class PlaceQueryBuilder implements IPlaceQueryBuilder {
 
     return [];
   }
+}
 
-  /**
-   * Formats an exact OSM key=value clause when both are present and allowed.
-   * @param key Allowlisted OSM tag key.
-   * @param value Exact tag value.
-   */
-  private formatOsmTagClause(key?: string, value?: string): string {
-    const trimmedKey = key?.trim() ?? "";
-    const trimmedValue = value?.trim() ?? "";
-    if (!(trimmedKey && trimmedValue)) {
-      return "";
-    }
-    if (!isAllowedOsmTagKey(trimmedKey)) {
-      throw new Error(`Unsupported OSM tag key: ${trimmedKey}`);
-    }
-    return `["${escapeOverpass(trimmedKey)}"="${escapeOverpass(trimmedValue)}"]`;
+/**
+ * Emits an optional `area(...)` statement when an admin area is in scope.
+ * @param scope Resolved spatial scope.
+ */
+function formatAreaPreamble(scope: SpatialScope): string {
+  if (typeof scope.areaId !== "number") {
+    return "";
   }
+  if (!Number.isFinite(scope.areaId)) {
+    throw new Error("Spatial scope requires an area or bounding box.");
+  }
+  // Nominatim OSM ids become Overpass area ids with the standard offset.
+  return `area(${scope.areaId})->.searchArea;`;
+}
 
-  /**
-   * Formats an optional case-insensitive exact brand filter (`^…$`).
-   * Unlike nameContains, this is not a substring match.
-   * @param brand Brand text from the user.
-   */
-  private formatBrandClause(brand?: string): string {
-    const trimmed = brand?.trim();
-    if (!trimmed) {
-      return "";
+/**
+ * Returns the Overpass spatial suffix for each statement.
+ * @param scope Resolved spatial scope.
+ */
+function formatSpatialFilter(scope: SpatialScope): string {
+  if (typeof scope.areaId === "number") {
+    if (!Number.isFinite(scope.areaId)) {
+      throw new Error("Spatial scope requires an area or bounding box.");
     }
-    const pattern = escapeOverpass(escapeRegex(trimmed));
-    return `["brand"~"^${pattern}$",i]`;
+    return "(area.searchArea)";
   }
+  if (scope.bbox) {
+    const { south, west, north, east } = scope.bbox;
+    if (
+      !(
+        Number.isFinite(south) &&
+        Number.isFinite(west) &&
+        Number.isFinite(north) &&
+        Number.isFinite(east)
+      )
+    ) {
+      throw new Error("Spatial scope requires an area or bounding box.");
+    }
+    return `(${south},${west},${north},${east})`;
+  }
+  throw new Error("Spatial scope requires an area or bounding box.");
+}
 
-  /**
-   * Formats an optional case-insensitive name substring filter.
-   * @param nameContains Name fragment from the user.
-   */
-  private formatNameClause(nameContains?: string): string {
-    const trimmed = nameContains?.trim();
-    if (!trimmed) {
-      return "";
-    }
-    const pattern = escapeOverpass(escapeRegex(trimmed));
-    return `["name"~"${pattern}",i]`;
+/**
+ * Formats an exact OSM key=value clause when both are present and allowed.
+ * @param key Allowlisted OSM tag key.
+ * @param value Exact tag value.
+ */
+function formatOsmTagClause(key?: string, value?: string): string {
+  const trimmedKey = key?.trim() ?? "";
+  const trimmedValue = value?.trim() ?? "";
+  if (!(trimmedKey && trimmedValue)) {
+    return "";
   }
+  if (!isAllowedOsmTagKey(trimmedKey)) {
+    throw new Error(`Unsupported OSM tag key: ${trimmedKey}`);
+  }
+  return `["${escapeOverpass(trimmedKey)}"="${escapeOverpass(trimmedValue)}"]`;
+}
+
+/**
+ * Formats an optional case-insensitive exact brand filter (`^…$`).
+ * Unlike nameContains, this is not a substring match.
+ * @param brand Brand text from the user.
+ */
+function formatBrandClause(brand?: string): string {
+  const trimmed = brand?.trim();
+  if (!trimmed) {
+    return "";
+  }
+  const pattern = escapeOverpass(escapeRegex(trimmed));
+  return `["brand"~"^${pattern}$",i]`;
+}
+
+/**
+ * Formats an optional case-insensitive name substring filter.
+ * @param nameContains Name fragment from the user.
+ */
+function formatNameClause(nameContains?: string): string {
+  const trimmed = nameContains?.trim();
+  if (!trimmed) {
+    return "";
+  }
+  const pattern = escapeOverpass(escapeRegex(trimmed));
+  return `["name"~"${pattern}",i]`;
 }
 
 /**
@@ -212,7 +212,7 @@ export class PlaceQueryBuilder implements IPlaceQueryBuilder {
  * @param value Raw filter value.
  */
 function escapeOverpass(value: string): string {
-  return value.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+  return value.replace(/\\/gu, "\\\\").replace(/"/gu, '\\"');
 }
 
 /**
@@ -220,7 +220,7 @@ function escapeOverpass(value: string): string {
  * @param value Raw filter value.
  */
 function escapeRegex(value: string): string {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return value.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
 }
 
 /**

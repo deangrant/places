@@ -1,10 +1,11 @@
-import { type ProblemDetails, problem } from "./problem.js";
+import type { ProblemDetails } from "./problem.js";
+import { problem } from "./problem.js";
 
-const TIMEOUT_MESSAGE = /timed out|timeout/i;
+const TIMEOUT_MESSAGE = /timed out|timeout/iu;
 const UPSTREAM_UNAVAILABLE_MESSAGE =
-  /rate-limiting|Could not reach the Overpass|Location search failed/i;
+  /rate-limiting|Could not reach the Overpass|Location search failed/iu;
 const VALIDATION_MESSAGE =
-  /Choose a category|Set a country|Could not resolve|Set both OSM|Unsupported OSM|Unknown category|Spatial scope requires/i;
+  /Choose a category|Set a country|Could not resolve|Set both OSM|Unsupported OSM|Unknown category|Spatial scope requires/iu;
 
 /**
  * Maps a domain/pipeline error to RFC 9457 problem details.

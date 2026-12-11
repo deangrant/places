@@ -55,7 +55,7 @@ export class CategoryTaxonomy implements ICategoryTaxonomy {
 
   /** Returns every category definition. */
   list(): CategoryDefinition[] {
-    return CATEGORY_DEFINITIONS;
+    return [...this.byId.values()];
   }
 
   /** Returns a category by id, or undefined when unknown. */
@@ -66,15 +66,17 @@ export class CategoryTaxonomy implements ICategoryTaxonomy {
   /** Returns unique top-category labels sorted A–Z for the Category filter. */
   listTopCategories(): string[] {
     return [
-      ...new Set(CATEGORY_DEFINITIONS.map((category) => category.topCategory)),
+      ...new Set(
+        [...this.byId.values()].map((category) => category.topCategory),
+      ),
     ].sort((a, b) => a.localeCompare(b));
   }
 
   /** Returns leaf categories for a top category, sorted by subCategory. */
   listByTopCategory(topCategory: string): CategoryDefinition[] {
-    return CATEGORY_DEFINITIONS.filter(
-      (category) => category.topCategory === topCategory,
-    ).sort((a, b) => a.subCategory.localeCompare(b.subCategory));
+    return [...this.byId.values()]
+      .filter((category) => category.topCategory === topCategory)
+      .sort((a, b) => a.subCategory.localeCompare(b.subCategory));
   }
 
   /**
@@ -82,7 +84,7 @@ export class CategoryTaxonomy implements ICategoryTaxonomy {
    * Multi-tagged elements are not ranked; earlier definitions win.
    */
   matchTags(tags: Record<string, string>): CategoryDefinition | undefined {
-    for (const category of CATEGORY_DEFINITIONS) {
+    for (const category of this.byId.values()) {
       if (
         category.tags.some((predicate) => matchesPredicate(tags, predicate))
       ) {

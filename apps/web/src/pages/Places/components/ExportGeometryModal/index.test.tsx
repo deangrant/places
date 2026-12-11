@@ -18,10 +18,10 @@ import type {
 import type { Place } from "@/types/places.types";
 
 const downloadPlacesCsv = vi.hoisted(() => vi.fn());
-const EXPORT_BUTTON = /^export$/i;
-const CANCEL_BUTTON = /^cancel$/i;
-const ADVANCED_BUTTON = /^advanced$/i;
-const BACK_BUTTON = /^back$/i;
+const EXPORT_BUTTON = /^export$/iu;
+const CANCEL_BUTTON = /^cancel$/iu;
+const ADVANCED_BUTTON = /^advanced$/iu;
+const BACK_BUTTON = /^back$/iu;
 
 vi.mock(
   "@/services/export/places-csv-export-service",
@@ -72,6 +72,20 @@ const place: Place = {
 /**
  * Resolves only when the provided abort signal fires.
  */
+function ExportModalTestWrapper({
+  children,
+  services,
+}: {
+  children: ReactNode;
+  services: AppServices;
+}) {
+  return (
+    <ServicesProvider services={services}>
+      <PlacesProvider>{children}</PlacesProvider>
+    </ServicesProvider>
+  );
+}
+
 function hangUntilAborted(
   _criteria: unknown,
   _geometryType: unknown,
@@ -121,18 +135,10 @@ function renderModal(
     },
   };
 
-  function Wrapper({ children }: { children: ReactNode }) {
-    return (
-      <ServicesProvider services={services}>
-        <PlacesProvider>{children}</PlacesProvider>
-      </ServicesProvider>
-    );
-  }
-
   const view = render(
-    <Wrapper>
+    <ExportModalTestWrapper services={services}>
       <ExportGeometryModal onClose={onClose} onExported={onExported} open />
-    </Wrapper>,
+    </ExportModalTestWrapper>,
   );
 
   return { onClose, onExported, placeExport, unmount: view.unmount };

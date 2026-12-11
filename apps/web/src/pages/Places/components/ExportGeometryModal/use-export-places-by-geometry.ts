@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useQueryCountdown } from "@/pages/Places/use-query-countdown";
 import { preparePlacesForGeometryExport } from "@/services/export/export-places-by-geometry-service";
-import {
-  browserPlacesCsvDownloader,
-  type IPlacesCsvDownloader,
-  type PlacesCsvExportOptions,
+import type {
+  IPlacesCsvDownloader,
+  PlacesCsvExportOptions,
 } from "@/services/export/places-csv-export-service";
+import { browserPlacesCsvDownloader } from "@/services/export/places-csv-export-service";
 import type {
   IPlaceGeometryExporter,
   PlaceExportOptions,

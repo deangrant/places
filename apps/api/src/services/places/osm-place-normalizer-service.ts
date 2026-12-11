@@ -1,5 +1,5 @@
+import type { NormalizedOsmGeometry } from "places-core/osm-geometry";
 import {
-  type NormalizedOsmGeometry,
   normalizeOsmCenterPoint,
   normalizeOsmGeometry,
 } from "places-core/osm-geometry";

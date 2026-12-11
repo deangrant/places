@@ -6,17 +6,17 @@ import {
   toOverpassAreaId,
 } from "./place-query-builder-service.js";
 
-const NODE_TYPE_ERROR = /relation or way/i;
-const MISSING_SCOPE_ERROR = /area or bounding box/i;
+const NODE_TYPE_ERROR = /relation or way/iu;
+const MISSING_SCOPE_ERROR = /area or bounding box/iu;
 
 /** Mirrors PlaceQueryBuilder Overpass string escaping for assertions. */
 function escapeOverpass(value: string): string {
-  return value.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+  return value.replace(/\\/gu, "\\\\").replace(/"/gu, '\\"');
 }
 
 /** Mirrors PlaceQueryBuilder regex escaping for assertions. */
 function escapeRegex(value: string): string {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return value.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
 }
 
 const coffee: CategoryDefinition = {

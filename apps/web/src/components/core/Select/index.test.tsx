@@ -51,6 +51,24 @@ function ControlledSelect({
   );
 }
 
+function CodeSelect() {
+  const [value, setValue] = useState("");
+  return (
+    <Select
+      aria-label="Demo select"
+      id="demo-code"
+      onChange={setValue}
+      options={[
+        { label: "South Africa", value: "ZA" },
+        { label: "United States", value: "US" },
+      ]}
+      placeholder="Pick one"
+      searchable
+      value={value}
+    />
+  );
+}
+
 describe("Select", () => {
   it("shows the placeholder until an option is chosen", () => {
     render(<ControlledSelect />);
@@ -154,23 +172,6 @@ describe("Select", () => {
   });
 
   it("filters options by value when searchable", () => {
-    function CodeSelect() {
-      const [value, setValue] = useState("");
-      return (
-        <Select
-          aria-label="Demo select"
-          id="demo-code"
-          onChange={setValue}
-          options={[
-            { label: "South Africa", value: "ZA" },
-            { label: "United States", value: "US" },
-          ]}
-          placeholder="Pick one"
-          searchable
-          value={value}
-        />
-      );
-    }
     render(<CodeSelect />);
     fireEvent.click(screen.getByRole("combobox", { name: "Demo select" }));
     fireEvent.change(screen.getByRole("combobox", { name: "Filter…" }), {

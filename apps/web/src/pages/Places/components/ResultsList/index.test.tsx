@@ -4,7 +4,7 @@ import type { PlacesContextValue } from "@/contexts/PlacesContext/index.types";
 import { ResultsList } from "@/pages/Places/components/ResultsList";
 import type { Place } from "@/types/places.types";
 
-const PLACE_ROW_NAME = /Place \d+/;
+const PLACE_ROW_NAME = /Place \d+/u;
 
 vi.mock("@/contexts/PlacesContext", () => ({
   usePlaces: (): PlacesContextValue => mockValue,

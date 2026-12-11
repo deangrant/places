@@ -4,9 +4,10 @@ import type {
   PlaceSearchCriteria,
 } from "places-core/places";
 import { CategoryTaxonomy } from "places-core/taxonomy";
-import { type ProblemDetails, problem } from "../http/problem.js";
+import type { ProblemDetails } from "../http/problem.js";
+import { problem } from "../http/problem.js";
 
-const COUNTRY_CODE_PATTERN = /^[A-Za-z]{2}$/;
+const COUNTRY_CODE_PATTERN = /^[A-Za-z]{2}$/u;
 const categoryTaxonomy = new CategoryTaxonomy();
 
 /** Max length for free-text criteria fields after trim. */

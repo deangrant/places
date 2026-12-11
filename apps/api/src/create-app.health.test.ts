@@ -5,8 +5,8 @@ import {
   withServer,
 } from "./test/http-listener-harness.js";
 
-const PROBLEM_JSON = /application\/problem\+json/;
-const METHOD_NOT_ALLOWED_TYPE = /\/method-not-allowed$/;
+const PROBLEM_JSON = /application\/problem\+json/u;
+const METHOD_NOT_ALLOWED_TYPE = /\/method-not-allowed$/u;
 
 describe("createRequestListener health methods", () => {
   it("rejects non-GET methods on live and ready with 405", async () => {

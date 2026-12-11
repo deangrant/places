@@ -10,7 +10,7 @@ import type {
   PlaceSearchResult,
 } from "places-core/places";
 
-const TRAILING_SLASH = /\/$/;
+const TRAILING_SLASH = /\/$/u;
 
 /**
  * Runs Places map searches via the Places API.
@@ -191,16 +191,18 @@ async function readNdjsonResult(
   let buffer = "";
   let sawProgress = false;
 
+  const markProgress = (saw: boolean) => {
+    if (saw) {
+      sawProgress = true;
+    }
+  };
+
   for await (const value of response.body) {
     buffer += decoder.decode(value, { stream: true });
     const lines = buffer.split("\n");
     buffer = lines.pop() ?? "";
 
-    const early = consumeNdjsonLines(lines, onAttempt, (saw) => {
-      if (saw) {
-        sawProgress = true;
-      }
-    });
+    const early = consumeNdjsonLines(lines, onAttempt, markProgress);
     if (early !== undefined) {
       return early;
     }
@@ -208,11 +210,7 @@ async function readNdjsonResult(
 
   const trailing = buffer.trim();
   if (trailing) {
-    const early = consumeNdjsonLines([trailing], onAttempt, (saw) => {
-      if (saw) {
-        sawProgress = true;
-      }
-    });
+    const early = consumeNdjsonLines([trailing], onAttempt, markProgress);
     if (early !== undefined) {
       return early;
     }

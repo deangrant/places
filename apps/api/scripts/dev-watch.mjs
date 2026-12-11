@@ -36,11 +36,13 @@ function shutdown(code = 0) {
 process.on("SIGINT", () => shutdown(0));
 process.on("SIGTERM", () => shutdown(0));
 
+function onChildExit(code, signal) {
+  if (shuttingDown || signal === "SIGTERM" || signal === "SIGINT") {
+    return;
+  }
+  shutdown(code ?? 1);
+}
+
 for (const child of children) {
-  child.on("exit", (code, signal) => {
-    if (shuttingDown || signal === "SIGTERM" || signal === "SIGINT") {
-      return;
-    }
-    shutdown(code ?? 1);
-  });
+  child.on("exit", onChildExit);
 }

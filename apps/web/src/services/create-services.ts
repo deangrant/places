@@ -1,8 +1,11 @@
-import { CategoryTaxonomy, type ICategoryLookup } from "places-core/taxonomy";
+import type { ICategoryLookup } from "places-core/taxonomy";
+import { CategoryTaxonomy } from "places-core/taxonomy";
+import type {
+  IPlaceGeometryExporter,
+  IPlaceSearchService,
+} from "@/services/http/http-places-api-client";
 import {
   HttpPlacesApiClient,
-  type IPlaceGeometryExporter,
-  type IPlaceSearchService,
   resolveApiBaseUrl,
 } from "@/services/http/http-places-api-client";
 
