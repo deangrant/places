@@ -26,8 +26,8 @@ Deeper module maps and data flow: [`.agents/docs/ARCHITECTURE.md`](.agents/docs/
 
 ## Requirements
 
-- Node.js `>=22`
-- [pnpm](https://pnpm.io/) `12.5.1` (pinned via `packageManager` in root `package.json`)
+- Node.js `>=24.22.1 || >=26.12.1`
+- [pnpm](https://pnpm.io/) `12.22.0` (pinned via `packageManager` in root `package.json`)
 
 ```bash
 corepack enable
