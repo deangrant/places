@@ -28,23 +28,23 @@ many people share the code.
 
 This skill uses four UI **roles**:
 
-| Layer | Role | Examples |
-| ----- | ---- | -------- |
-| **Core** | Smallest UI unit. No business logic. | `Button`, `Input`, `Label` |
-| **Pattern** | Small group of core units. One clear job. | `FormField`, `Card` |
-| **Container** | Large UI block. Uses core and patterns. | `MapView`, `SearchFilters` |
-| **Layout** | Page skeleton. Holds containers in layout slots. | `PlacesLayout`, `MainLayout` |
+| Layer         | Role                                             | Examples                     |
+| ------------- | ------------------------------------------------ | ---------------------------- |
+| **Core**      | Smallest UI unit. No business logic.             | `Button`, `Input`, `Label`   |
+| **Pattern**   | Small group of core units. One clear job.        | `FormField`, `Card`          |
+| **Container** | Large UI block. Uses core and patterns.          | `MapView`, `SearchFilters`   |
+| **Layout**    | Page skeleton. Holds containers in layout slots. | `PlacesLayout`, `MainLayout` |
 
 **Role is not the same as folder location.** Core and pattern are shared by
 default. Container and layout **default to the owning page** until two or more
 pages reuse them.
 
-| Role | Default location (one page) | Promote when ≥2 pages reuse |
-| ---- | --------------------------- | --------------------------- |
-| Core | `components/core/` | already shared |
-| Pattern | `components/patterns/` | already shared |
-| Container | `pages/<Page>/components/` | `components/containers/` |
-| Layout | `pages/<Page>/<LayoutName>/` | `components/layouts/` |
+| Role      | Default location (one page)  | Promote when ≥2 pages reuse |
+| --------- | ---------------------------- | --------------------------- |
+| Core      | `components/core/`           | already shared              |
+| Pattern   | `components/patterns/`       | already shared              |
+| Container | `pages/<Page>/components/`   | `components/containers/`    |
+| Layout    | `pages/<Page>/<LayoutName>/` | `components/layouts/`       |
 
 **Put each component in the correct role and location.**
 
@@ -68,11 +68,11 @@ pages reuse them.
 
 Put each component (shared or page-local) in its own folder. Use these files:
 
-| File | Purpose |
-| ---- | ------- |
-| `index.tsx` | Component logic and JSX. |
+| File               | Purpose                                  |
+| ------------------ | ---------------------------------------- |
+| `index.tsx`        | Component logic and JSX.                 |
 | `index.module.css` | Styles for this component (CSS Modules). |
-| `index.types.ts` | TypeScript types for this component. |
+| `index.types.ts`   | TypeScript types for this component.     |
 
 Export the component from `index.tsx`. Import styles from `index.module.css`.
 Keep types in `index.types.ts`.
@@ -85,23 +85,23 @@ path.
 
 ## 3. Top-level `src/` layout
 
-| Folder or file | Purpose |
-| -------------- | ------- |
-| `assets/` | Static files: images, icons, fonts, audio, JSON. |
-| `components/` | Shared UI by role-based layer. |
-| `constants/` | App-wide constant values. |
-| `pages/` | Route pages. Each page may own local layout and components. |
-| `contexts/` | React context providers and related types. |
-| `hooks/` | Shared custom hooks (`use[Name]`). |
-| `routes/` | Route maps and route guard components. |
-| `services/` | API calls and external integrations. |
-| `stores/` | App state (Redux, Zustand, or similar). |
-| `utils/` | Pure helper functions. |
-| `styles/` | Global CSS, variables, theme helpers. |
-| `types/` | Shared TypeScript types for the whole app. |
-| `i18n/` | Locale files and i18n setup. |
-| `app.tsx` | Root app component (Biome kebab-case in this repo). |
-| `index.tsx` | App entry point. |
+| Folder or file | Purpose                                                     |
+| -------------- | ----------------------------------------------------------- |
+| `assets/`      | Static files: images, icons, fonts, audio, JSON.            |
+| `components/`  | Shared UI by role-based layer.                              |
+| `constants/`   | App-wide constant values.                                   |
+| `pages/`       | Route pages. Each page may own local layout and components. |
+| `contexts/`    | React context providers and related types.                  |
+| `hooks/`       | Shared custom hooks (`use[Name]`).                          |
+| `routes/`      | Route maps and route guard components.                      |
+| `services/`    | API calls and external integrations.                        |
+| `stores/`      | App state (Redux, Zustand, or similar).                     |
+| `utils/`       | Pure helper functions.                                      |
+| `styles/`      | Global CSS, variables, theme helpers.                       |
+| `types/`       | Shared TypeScript types for the whole app.                  |
+| `i18n/`        | Locale files and i18n setup.                                |
+| `app.tsx`      | Root app component (Biome kebab-case in this repo).         |
+| `index.tsx`    | App entry point.                                            |
 
 Put page-only UI in `pages/<PageName>/` (layout folder and/or `components/`).
 Do not put that UI in shared `components/` until more than one page needs it.
@@ -146,15 +146,15 @@ Prefer direct paths there too when in doubt.
 
 ## 5. Naming conventions
 
-| Item | Rule |
-| ---- | ---- |
-| Component folder | PascalCase, same as the component name (`Button/`). |
-| Component files | `index.tsx`, `index.module.css`, `index.types.ts`. |
-| Hook file | `use` + PascalCase remainder (`useAuth.ts`). |
-| Constant file | Domain + `.constants.ts` (`api.constants.ts`). |
-| Type file (shared) | Domain + `.types.ts` (`api.types.ts`). |
-| Service file | In this repo, Biome kebab-case: `*-service.ts` (e.g. `place-search-service.ts`). |
-| Store file | Prefer Biome kebab-case when added (`*-store.ts`). |
+| Item               | Rule                                                                             |
+| ------------------ | -------------------------------------------------------------------------------- |
+| Component folder   | PascalCase, same as the component name (`Button/`).                              |
+| Component files    | `index.tsx`, `index.module.css`, `index.types.ts`.                               |
+| Hook file          | `use` + PascalCase remainder (`useAuth.ts`).                                     |
+| Constant file      | Domain + `.constants.ts` (`api.constants.ts`).                                   |
+| Type file (shared) | Domain + `.types.ts` (`api.types.ts`).                                           |
+| Service file       | In this repo, Biome kebab-case: `*-service.ts` (e.g. `place-search-service.ts`). |
+| Store file         | Prefer Biome kebab-case when added (`*-store.ts`).                               |
 
 Use one name for one concept. Do not invent synonyms for the same folder role.
 

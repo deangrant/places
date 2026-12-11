@@ -25,7 +25,7 @@
 .hostname {
   overflow: hidden;
   text-overflow: ellipsis;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.8rem;
   color: var(--color-text);
   white-space: nowrap;

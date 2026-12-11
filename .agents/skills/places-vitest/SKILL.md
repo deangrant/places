@@ -16,12 +16,12 @@ Apply these rules when you add or change tests under `packages/places-core`,
 
 Keywords in this document:
 
-| Keyword | Meaning |
-| --- | --- |
-| **must** | Required. Do not deviate. |
-| **must not** | Forbidden. |
-| **should** | Strongly preferred unless a reviewer agrees otherwise. |
-| **may** | Optional. |
+| Keyword      | Meaning                                                |
+| ------------ | ------------------------------------------------------ |
+| **must**     | Required. Do not deviate.                              |
+| **must not** | Forbidden.                                             |
+| **should**   | Strongly preferred unless a reviewer agrees otherwise. |
+| **may**      | Optional.                                              |
 
 Use together with package skills ([places-api-bff](../places-api-bff/SKILL.md),
 [places-web](../places-web/SKILL.md), [places-core](../places-core/SKILL.md)).

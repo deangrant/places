@@ -1,5 +1,6 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { type ReactNode, useEffect } from "react";
+import type { ReactNode } from "react";
+import { useEffect } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { PlacesProvider, usePlaces } from "@/contexts/PlacesContext";
 import { ServicesProvider } from "@/contexts/ServicesContext";
@@ -32,7 +33,7 @@ const bakery: CategoryDefinition = {
   topCategory: "Food Services",
 };
 
-const ADVANCED_BUTTON_NAME = /Advanced/;
+const ADVANCED_BUTTON_NAME = /Advanced/u;
 
 const criteriaHolder: { current: PlaceSearchCriteria } = { current: {} };
 
@@ -50,6 +51,20 @@ function CriteriaProbe({
     onCriteria(criteria);
   }, [criteria, onCriteria]);
   return null;
+}
+
+function SearchFiltersTestWrapper({
+  children,
+  services,
+}: {
+  children: ReactNode;
+  services: AppServices;
+}) {
+  return (
+    <ServicesProvider services={services}>
+      <PlacesProvider>{children}</PlacesProvider>
+    </ServicesProvider>
+  );
 }
 
 function renderFilters(): {
@@ -76,19 +91,11 @@ function renderFilters(): {
     },
   };
 
-  function Wrapper({ children }: { children: ReactNode }) {
-    return (
-      <ServicesProvider services={services}>
-        <PlacesProvider>{children}</PlacesProvider>
-      </ServicesProvider>
-    );
-  }
-
   render(
-    <Wrapper>
+    <SearchFiltersTestWrapper services={services}>
       <CriteriaProbe onCriteria={captureCriteria} />
       <SearchFilters />
-    </Wrapper>,
+    </SearchFiltersTestWrapper>,
   );
 
   return {

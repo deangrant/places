@@ -12,8 +12,7 @@
         "noDuplicateClasses": "on",
         "organizeImports": "on",
         "useSortedAttributes": "on",
-        "useSortedInterfaceMembers": "on",
-        "useSortedKeys": "on"
+        "useSortedInterfaceMembers": "on"
       }
     },
     "enabled": true

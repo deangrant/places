@@ -12,8 +12,8 @@ const criteria: PlaceSearchCriteria = {
 };
 
 const DEPLOY_REVISION_MISMATCH =
-  /Deploy the web app and API from the same revision/;
-const VITE_API_BASE_URL_REQUIRED = /VITE_API_BASE_URL is required/;
+  /Deploy the web app and API from the same revision/u;
+const VITE_API_BASE_URL_REQUIRED = /VITE_API_BASE_URL is required/u;
 
 afterEach(() => {
   vi.unstubAllEnvs();

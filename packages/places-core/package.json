@@ -12,21 +12,17 @@
       "types": "./dist/constants/countries.constants.d.ts",
       "default": "./dist/constants/countries.constants.js"
     },
+    "./osm-geometry": {
+      "types": "./dist/utils/osm-geometry.d.ts",
+      "default": "./dist/utils/osm-geometry.js"
+    },
     "./osm-tags": {
       "types": "./dist/constants/osm-tags.constants.d.ts",
       "default": "./dist/constants/osm-tags.constants.js"
     },
-    "./retail-area": {
-      "types": "./dist/constants/retail-area.constants.d.ts",
-      "default": "./dist/constants/retail-area.constants.js"
-    },
     "./overpass": {
       "types": "./dist/constants/overpass.constants.d.ts",
       "default": "./dist/constants/overpass.constants.js"
-    },
-    "./taxonomy": {
-      "types": "./dist/services/taxonomy/category-taxonomy-service.d.ts",
-      "default": "./dist/services/taxonomy/category-taxonomy-service.js"
     },
     "./overpass-attempt": {
       "types": "./dist/types/overpass-attempt.types.d.ts",
@@ -36,9 +32,13 @@
       "types": "./dist/types/places.types.d.ts",
       "default": "./dist/types/places.types.js"
     },
-    "./osm-geometry": {
-      "types": "./dist/utils/osm-geometry.d.ts",
-      "default": "./dist/utils/osm-geometry.js"
+    "./retail-area": {
+      "types": "./dist/constants/retail-area.constants.d.ts",
+      "default": "./dist/constants/retail-area.constants.js"
+    },
+    "./taxonomy": {
+      "types": "./dist/services/taxonomy/category-taxonomy-service.d.ts",
+      "default": "./dist/services/taxonomy/category-taxonomy-service.js"
     }
   },
   "scripts": {

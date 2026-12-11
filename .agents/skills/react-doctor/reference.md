@@ -7,11 +7,11 @@ workflows, see [SKILL.md](SKILL.md).
 
 Defined in [`package.json`](../../../package.json):
 
-| Script | Invokes | Use when |
-| ------ | ------- | -------- |
-| `doctor:changed` | `react-doctor --verbose --scope changed --yes` | Regression check after React edits |
-| `doctor:full` | `react-doctor --verbose --yes` | Full codebase scan or `/doctor` validation |
-| `doctor` | `react-doctor` (passthrough) | `rules` subcommands and ad-hoc flags |
+| Script           | Invokes                                        | Use when                                   |
+| ---------------- | ---------------------------------------------- | ------------------------------------------ |
+| `doctor:changed` | `react-doctor --verbose --scope changed --yes` | Regression check after React edits         |
+| `doctor:full`    | `react-doctor --verbose --yes`                 | Full codebase scan or `/doctor` validation |
+| `doctor`         | `react-doctor` (passthrough)                   | `rules` subcommands and ad-hoc flags       |
 
 Passthrough pattern: `pnpm run doctor <args>` (append flags directly; do not insert `--` before flags).
 

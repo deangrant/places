@@ -1,4 +1,4 @@
-const HAS_URL_SCHEME = /^[a-zA-Z][a-zA-Z0-9+.-]*:/;
+const HAS_URL_SCHEME = /^[a-zA-Z][a-zA-Z0-9+.-]*:/u;
 
 /**
  * Returns a safe `http:` / `https:` href for untrusted URL strings, or null.

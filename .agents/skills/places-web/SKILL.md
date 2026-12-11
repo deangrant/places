@@ -17,12 +17,12 @@ Lookup tables and file map: [reference.md](reference.md).
 
 Keywords in this document:
 
-| Keyword | Meaning |
-| --- | --- |
-| **must** | Required. Do not deviate. |
-| **must not** | Forbidden. |
-| **should** | Strongly preferred unless a reviewer agrees otherwise. |
-| **may** | Optional. |
+| Keyword      | Meaning                                                |
+| ------------ | ------------------------------------------------------ |
+| **must**     | Required. Do not deviate.                              |
+| **must not** | Forbidden.                                             |
+| **should**   | Strongly preferred unless a reviewer agrees otherwise. |
+| **may**      | Optional.                                              |
 
 Use together with:
 
@@ -57,12 +57,12 @@ Conflict rule: folder layout from project-structure; OSM outbound policy from th
 
 Prefer the narrow hooks over `usePlaces()` when a component only needs one concern:
 
-| Hook | Concern |
-| --- | --- |
-| `usePlacesSearch` | criteria, run/cancel search, loading, error, attempts, places |
-| `usePlacesMap` | camera / fit-bounds |
-| `usePlacesSelection` | selected place |
-| `usePlaces` | full context (layouts that need several slices) |
+| Hook                 | Concern                                                       |
+| -------------------- | ------------------------------------------------------------- |
+| `usePlacesSearch`    | criteria, run/cancel search, loading, error, attempts, places |
+| `usePlacesMap`       | camera / fit-bounds                                           |
+| `usePlacesSelection` | selected place                                                |
+| `usePlaces`          | full context (layouts that need several slices)               |
 
 ---
 

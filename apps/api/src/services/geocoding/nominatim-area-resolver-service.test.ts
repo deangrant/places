@@ -5,8 +5,8 @@ import {
   tryMapNominatimRow,
 } from "./nominatim-area-resolver-service.js";
 
-const HTTP_503_ERROR = /Location search failed \(HTTP 503\)/;
-const HTTP_403_ERROR = /Location search was blocked by Nominatim \(HTTP 403\)/;
+const HTTP_503_ERROR = /Location search failed \(HTTP 503\)/u;
+const HTTP_403_ERROR = /Location search was blocked by Nominatim \(HTTP 403\)/u;
 
 const TEST_CONTACT = {
   email: "places-test@example.com",

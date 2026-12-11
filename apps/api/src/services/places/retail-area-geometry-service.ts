@@ -48,33 +48,45 @@ export class RetailAreaGeometryService implements IRetailAreaGeometryResolver {
     places: Place[],
     retailElements: OsmElement[],
   ): Place[] {
-    const footprints = collectRetailFootprints(retailElements);
-    if (footprints.length === 0) {
-      return places;
-    }
-
-    return places.map((place) => {
-      const point = { lat: place.latitude, lon: place.longitude };
-      let best: RetailFootprint | null = null;
-      for (const footprint of footprints) {
-        if (!pointInDrawableGeometry(point, footprint.geometry)) {
-          continue;
-        }
-        if (!best || footprint.area < best.area) {
-          best = footprint;
-        }
-      }
-      if (!best) {
-        return place;
-      }
-      return {
-        ...place,
-        geometry: best.geometry,
-        geometryType: best.geometryType,
-        geometryWkt: best.geometryWkt,
-      };
-    });
+    return applyEnclosingRetailAreasToPlaces.call(this, places, retailElements);
   }
+}
+
+/**
+ * Copies the smallest enclosing retail polygon onto each place that has one.
+ * @param places Filtered export places (POLYGON / MULTIPOLYGON).
+ * @param retailElements Overpass retail-area elements with `out geom`.
+ */
+function applyEnclosingRetailAreasToPlaces(
+  places: Place[],
+  retailElements: OsmElement[],
+): Place[] {
+  const footprints = collectRetailFootprints(retailElements);
+  if (footprints.length === 0) {
+    return places;
+  }
+
+  return places.map((place) => {
+    const point = { lat: place.latitude, lon: place.longitude };
+    let best: RetailFootprint | null = null;
+    for (const footprint of footprints) {
+      if (!pointInDrawableGeometry(point, footprint.geometry)) {
+        continue;
+      }
+      if (!best || footprint.area < best.area) {
+        best = footprint;
+      }
+    }
+    if (!best) {
+      return place;
+    }
+    return {
+      ...place,
+      geometry: best.geometry,
+      geometryType: best.geometryType,
+      geometryWkt: best.geometryWkt,
+    };
+  });
 }
 
 /**

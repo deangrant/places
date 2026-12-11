@@ -18,12 +18,12 @@ For full worked examples of functions, classes, and interfaces, see [reference.m
 
 Keywords in this document:
 
-| Keyword | Meaning |
-| --- | --- |
-| **must** | Required. Do not deviate. |
-| **must not** | Forbidden. |
-| **should** | Strongly preferred unless a reviewer agrees otherwise. |
-| **may** | Optional. |
+| Keyword      | Meaning                                                |
+| ------------ | ------------------------------------------------------ |
+| **must**     | Required. Do not deviate.                              |
+| **must not** | Forbidden.                                             |
+| **should**   | Strongly preferred unless a reviewer agrees otherwise. |
+| **may**      | Optional.                                              |
 
 ## 2. JSDoc versus comments
 
@@ -169,19 +169,19 @@ function add(left: number, right: number) { ... }
 
 Use these approved tags:
 
-| Tag | Purpose |
-| --- | --- |
-| `@description` | Extra detail beyond the first summary line |
-| `@param` | Parameter meaning and constraints |
-| `@returns` | Return value meaning and constraints |
-| `@throws` | Exception that the symbol can raise |
-| `@example` | Usage example |
-| `@type` | Type note when TypeScript cannot express it |
-| `@typeparam` | Type parameter meaning |
-| `@class` | Class-level documentation marker |
-| `@constructor` | Constructor documentation marker |
-| `@property` | Field or member documentation |
-| `@interface` | Interface-level documentation marker |
+| Tag            | Purpose                                     |
+| -------------- | ------------------------------------------- |
+| `@description` | Extra detail beyond the first summary line  |
+| `@param`       | Parameter meaning and constraints           |
+| `@returns`     | Return value meaning and constraints        |
+| `@throws`      | Exception that the symbol can raise         |
+| `@example`     | Usage example                               |
+| `@type`        | Type note when TypeScript cannot express it |
+| `@typeparam`   | Type parameter meaning                      |
+| `@class`       | Class-level documentation marker            |
+| `@constructor` | Constructor documentation marker            |
+| `@property`    | Field or member documentation               |
+| `@interface`   | Interface-level documentation marker        |
 
 ## 8. Line wrapping
 
@@ -195,7 +195,7 @@ Indent line-wrapped block tags by four spaces. You **may** align wrapped descrip
  * @returns This returns something that has a lengthy description too long to fit
  *     in one line.
  */
-exports.method = function(foo) {
+exports.method = function (foo) {
   return 5;
 };
 ```
@@ -245,7 +245,8 @@ class ParamProps {
    */
   constructor(
     private readonly percolator: Percolator,
-    private readonly beans: CoffeeBean[]) {}
+    private readonly beans: CoffeeBean[],
+  ) {}
 }
 ```
 
@@ -336,13 +337,13 @@ Put the parameter-name comment before the parameter value. Include the parameter
 **Correct:**
 
 ```ts
-someFunction(obviousParam, /* shouldRender= */ true, /* name= */ 'hello');
+someFunction(obviousParam, /* shouldRender= */ true, /* name= */ "hello");
 ```
 
 Existing code **may** use a legacy style that places the comment after the parameter value and omits the `=`. You **may** keep that style in the same file for consistency.
 
 ```ts
-someFunction(obviousParam, true /* shouldRender */, 'hello' /* name */);
+someFunction(obviousParam, true /* shouldRender */, "hello" /* name */);
 ```
 
 ## 17. Place documentation before decorators
@@ -353,8 +354,8 @@ When a class, method, or property has both a decorator (for example `@Component`
 
 ```ts
 @Component({
-  selector: 'foo',
-  template: 'bar',
+  selector: "foo",
+  template: "bar",
 })
 /** Component that prints "bar". */
 export class FooComponent {}
@@ -365,8 +366,8 @@ export class FooComponent {}
 ```ts
 /** Component that prints "bar". */
 @Component({
-  selector: 'foo',
-  template: 'bar',
+  selector: "foo",
+  template: "bar",
 })
 export class FooComponent {}
 ```

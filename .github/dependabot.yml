@@ -12,7 +12,7 @@ multi-ecosystem-groups:
 updates:
   - package-ecosystem: npm
     directory: /
-    patterns: ["*"]
+    patterns: [ "*" ]
     multi-ecosystem-group: dependencies
     cooldown:
       default-days: 21
@@ -21,7 +21,7 @@ updates:
 
   - package-ecosystem: github-actions
     directory: /
-    patterns: ["*"]
+    patterns: [ "*" ]
     multi-ecosystem-group: dependencies
     cooldown:
       default-days: 21

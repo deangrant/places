@@ -1,10 +1,5 @@
-import {
-  type RefObject,
-  useCallback,
-  useLayoutEffect,
-  useMemo,
-  useState,
-} from "react";
+import type { RefObject } from "react";
+import { useCallback, useLayoutEffect, useMemo, useState } from "react";
 
 /**
  * One row in a fixed-height virtual window.

@@ -7,14 +7,16 @@ import {
 } from "places-core/overpass";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { OverpassError } from "./overpass-error.js";
+import type {
+  OverpassAttemptEvent,
+  OverpassSleep,
+} from "./overpass-http-client-service.js";
 import {
   computeOverpassRetryDelayMs,
   describeOverpassRemark,
   hostnameFromEndpoint,
   isRetryableOverpassFailure,
-  type OverpassAttemptEvent,
   OverpassHttpClient,
-  type OverpassSleep,
   overpassTimeoutMessage,
   shuffleEndpoints,
 } from "./overpass-http-client-service.js";

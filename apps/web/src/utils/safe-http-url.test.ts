@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { safeHttpUrl } from "@/utils/safe-http-url";
 
-const HTTP_SCHEME = /^http:\/\//;
+const HTTP_SCHEME = /^http:\/\//u;
 
 describe("safeHttpUrl", () => {
   it("accepts http(s) and scheme-less hosts", () => {

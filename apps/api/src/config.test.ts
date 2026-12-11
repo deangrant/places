@@ -6,7 +6,7 @@ const REQUIRED_ENV = {
   NOMINATIM_USER_AGENT: "PlacesAPI/test",
 } as const;
 
-const HOST_EMPTY_ERROR = /HOST must be a non-empty listen address/;
+const HOST_EMPTY_ERROR = /HOST must be a non-empty listen address/u;
 
 describe("loadApiConfig host", () => {
   it("defaults HOST to 127.0.0.1 when unset", () => {

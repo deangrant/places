@@ -17,12 +17,12 @@ Apply these rules when you design, implement, or review
 
 Keywords in this document:
 
-| Keyword | Meaning |
-| --- | --- |
-| **must** | Required. Do not deviate. |
-| **must not** | Forbidden. |
-| **should** | Strongly preferred unless a reviewer agrees otherwise. |
-| **may** | Optional. |
+| Keyword      | Meaning                                                |
+| ------------ | ------------------------------------------------------ |
+| **must**     | Required. Do not deviate.                              |
+| **must not** | Forbidden.                                             |
+| **should**   | Strongly preferred unless a reviewer agrees otherwise. |
+| **may**      | Optional.                                              |
 
 Use together with:
 
@@ -44,15 +44,15 @@ Use together with:
 
 ## 2. Owned surfaces
 
-| Export area | Role |
-| --- | --- |
-| `types/places.types.ts` | `Place`, `PlaceSearchCriteria`, geocode/OSM DTOs |
-| `CATEGORY_DEFINITIONS` | Curated industry taxonomy + OSM tag predicates |
-| `CategoryTaxonomy` | Lookup / first-match labeling |
-| `COUNTRY_OPTIONS` | Full ISO 3166-1 alpha-2 UI list (English names A–Z) |
-| `OSM_TAG_KEY_ALLOWLIST` | Advanced filter tag keys |
-| Overpass constants | Endpoints, timeouts, `RESULT_LIMIT`, retry backoff |
-| Geometry utils | Normalization / WKT helpers used by export |
+| Export area             | Role                                                |
+| ----------------------- | --------------------------------------------------- |
+| `types/places.types.ts` | `Place`, `PlaceSearchCriteria`, geocode/OSM DTOs    |
+| `CATEGORY_DEFINITIONS`  | Curated industry taxonomy + OSM tag predicates      |
+| `CategoryTaxonomy`      | Lookup / first-match labeling                       |
+| `COUNTRY_OPTIONS`       | Full ISO 3166-1 alpha-2 UI list (English names A–Z) |
+| `OSM_TAG_KEY_ALLOWLIST` | Advanced filter tag keys                            |
+| Overpass constants      | Endpoints, timeouts, `RESULT_LIMIT`, retry backoff  |
+| Geometry utils          | Normalization / WKT helpers used by export          |
 
 ---
 

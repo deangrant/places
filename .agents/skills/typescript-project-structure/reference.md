@@ -136,54 +136,54 @@ src/
 
 ## Per-folder purpose
 
-| Folder | Put here | Do not put here |
-| ------ | -------- | --------------- |
-| `assets/` | Images, icons, fonts, audio, static JSON. | Component logic or styles. |
-| `components/` | Shared UI (core, patterns; containers/layouts after promotion). | Page-only UI used once. |
-| `constants/` | Route paths, API paths, theme tokens, fixed messages. | Runtime state or API calls. |
-| `pages/` | Route page roots, page-local layouts, and page-local components. | Shared UI used by many pages. |
-| `contexts/` | Context providers and context types. | Low-level fetch helpers. |
-| `hooks/` | Shared `use[Name]` hooks. | One-off logic used in a single file. |
-| `routes/` | Route tables and auth route guards. | Page body UI. |
-| `services/` | HTTP clients and vendor SDK wrappers. | React components. |
-| `stores/` | Client app state modules. | Server-only secrets. |
-| `utils/` | Pure helpers (format, validate). | Hooks or components. |
-| `styles/` | Global CSS, CSS variables, theme helpers. | Per-component CSS Modules. |
-| `types/` | Shared types used in many folders. | Types that belong to one component. |
-| `i18n/` | Locale JSON and i18n setup. | Hard-coded UI strings in many files. |
+| Folder        | Put here                                                         | Do not put here                      |
+| ------------- | ---------------------------------------------------------------- | ------------------------------------ |
+| `assets/`     | Images, icons, fonts, audio, static JSON.                        | Component logic or styles.           |
+| `components/` | Shared UI (core, patterns; containers/layouts after promotion).  | Page-only UI used once.              |
+| `constants/`  | Route paths, API paths, theme tokens, fixed messages.            | Runtime state or API calls.          |
+| `pages/`      | Route page roots, page-local layouts, and page-local components. | Shared UI used by many pages.        |
+| `contexts/`   | Context providers and context types.                             | Low-level fetch helpers.             |
+| `hooks/`      | Shared `use[Name]` hooks.                                        | One-off logic used in a single file. |
+| `routes/`     | Route tables and auth route guards.                              | Page body UI.                        |
+| `services/`   | HTTP clients and vendor SDK wrappers.                            | React components.                    |
+| `stores/`     | Client app state modules.                                        | Server-only secrets.                 |
+| `utils/`      | Pure helpers (format, validate).                                 | Hooks or components.                 |
+| `styles/`     | Global CSS, CSS variables, theme helpers.                        | Per-component CSS Modules.           |
+| `types/`      | Shared types used in many folders.                               | Types that belong to one component.  |
+| `i18n/`       | Locale JSON and i18n setup.                                      | Hard-coded UI strings in many files. |
 
 ---
 
 ## Layer decision
 
-| Signal | Level | Action |
-| ------ | ----- | ------ |
-| Single control. No composed children. | Core | Put under `components/core/`. |
-| Small group of core units. One job. | Pattern | Put under `components/patterns/`. |
-| Large block. Uses core and patterns. One page. | Container | Put under `pages/<Page>/components/`. |
-| Large block reused by ≥2 pages. | Container | Promote to `components/containers/`. |
-| Layout shell for one page. | Layout | Put under `pages/<Page>/<LayoutName>/`. |
-| Layout shell reused by ≥2 pages. | Layout | Promote to `components/layouts/`. |
-| Used by only one page. | Page-local | Keep under `pages/<Page>/`. |
-| Used by two or more pages. | Shared | Put under `components/` at the right level. |
+| Signal                                         | Level      | Action                                      |
+| ---------------------------------------------- | ---------- | ------------------------------------------- |
+| Single control. No composed children.          | Core       | Put under `components/core/`.               |
+| Small group of core units. One job.            | Pattern    | Put under `components/patterns/`.           |
+| Large block. Uses core and patterns. One page. | Container  | Put under `pages/<Page>/components/`.       |
+| Large block reused by ≥2 pages.                | Container  | Promote to `components/containers/`.        |
+| Layout shell for one page.                     | Layout     | Put under `pages/<Page>/<LayoutName>/`.     |
+| Layout shell reused by ≥2 pages.               | Layout     | Promote to `components/layouts/`.           |
+| Used by only one page.                         | Page-local | Keep under `pages/<Page>/`.                 |
+| Used by two or more pages.                     | Shared     | Put under `components/` at the right level. |
 
 ---
 
 ## Naming conventions
 
-| Kind | Pattern | Example |
-| ---- | ------- | ------- |
-| Component folder | PascalCase | `FormField/` |
-| Component entry | `index.tsx` | `Button/index.tsx` |
-| Component styles | `index.module.css` | `Button/index.module.css` |
-| Component types | `index.types.ts` | `Button/index.types.ts` |
-| Component import | Direct folder path | `core/Button` or `pages/Places/components/MapView` |
-| Hook | `use` + Name | `useAuth.ts` |
-| Constants | `*.constants.ts` | `api.constants.ts` |
-| Shared types | `*.types.ts` | `common.types.ts` |
-| Service (this repo) | kebab `*-service.ts` | `place-search-service.ts` |
-| Store (this repo) | kebab `*-store.ts` | `user-store.ts` |
-| Root app file | kebab `app.tsx` | `src/app.tsx` |
+| Kind                | Pattern              | Example                                            |
+| ------------------- | -------------------- | -------------------------------------------------- |
+| Component folder    | PascalCase           | `FormField/`                                       |
+| Component entry     | `index.tsx`          | `Button/index.tsx`                                 |
+| Component styles    | `index.module.css`   | `Button/index.module.css`                          |
+| Component types     | `index.types.ts`     | `Button/index.types.ts`                            |
+| Component import    | Direct folder path   | `core/Button` or `pages/Places/components/MapView` |
+| Hook                | `use` + Name         | `useAuth.ts`                                       |
+| Constants           | `*.constants.ts`     | `api.constants.ts`                                 |
+| Shared types        | `*.types.ts`         | `common.types.ts`                                  |
+| Service (this repo) | kebab `*-service.ts` | `place-search-service.ts`                          |
+| Store (this repo)   | kebab `*-store.ts`   | `user-store.ts`                                    |
+| Root app file       | kebab `app.tsx`      | `src/app.tsx`                                      |
 
 ---
 

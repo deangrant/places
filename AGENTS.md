@@ -17,11 +17,11 @@ symlink or point there for editor integration.
 Places is a monorepo for exploring live OpenStreetMap data: filter POIs, map results,
 export geometry as CSV.
 
-| Package | Path | Role |
-| ------- | ---- | ---- |
-| Web SPA | `apps/web` | React + Mapbox UI; calls BFF only (`fetch`) |
-| API BFF | `apps/api` | Node HTTP; Nominatim + Overpass; zero runtime deps |
-| Shared core | `packages/places-core` | DTOs, taxonomy, constants; zero runtime deps |
+| Package     | Path                   | Role                                               |
+| ----------- | ---------------------- | -------------------------------------------------- |
+| Web SPA     | `apps/web`             | React + Mapbox UI; calls BFF only (`fetch`)        |
+| API BFF     | `apps/api`             | Node HTTP; Nominatim + Overpass; zero runtime deps |
+| Shared core | `packages/places-core` | DTOs, taxonomy, constants; zero runtime deps       |
 
 **Hard invariants (never violate):**
 
@@ -92,17 +92,17 @@ the task being performed.
 
 Read the matching skill **before** editing that area. Load only what the task needs.
 
-| If you are changing… | Read first |
-| -------------------- | ---------- |
-| BFF routes, validation, Overpass/Nominatim | [`places-api-bff`](.agents/skills/places-api-bff/) |
-| React UI, Mapbox, export modal, HTTP client | [`places-web`](.agents/skills/places-web/) |
-| Types, taxonomy, countries, OSM allowlists, constants | [`places-core`](.agents/skills/places-core/) |
-| Filter semantics, export limits, retail area | [`places-product-limits`](.agents/skills/places-product-limits/) |
-| Tests (any package) | [`places-vitest`](.agents/skills/places-vitest/) |
-| New components / folder layout | [`typescript-project-structure`](.agents/skills/typescript-project-structure/) |
-| Services, DI, module boundaries | [`solid-typescript-design`](.agents/skills/solid-typescript-design/) |
-| JSDoc / comments | [`jsdoc-typescript-docs`](.agents/skills/jsdoc-typescript-docs/) |
-| React structure / a11y / bundle issues | [`react-doctor`](.agents/skills/react-doctor/) |
+| If you are changing…                                  | Read first                                                                     |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------ |
+| BFF routes, validation, Overpass/Nominatim            | [`places-api-bff`](.agents/skills/places-api-bff/)                             |
+| React UI, Mapbox, export modal, HTTP client           | [`places-web`](.agents/skills/places-web/)                                     |
+| Types, taxonomy, countries, OSM allowlists, constants | [`places-core`](.agents/skills/places-core/)                                   |
+| Filter semantics, export limits, retail area          | [`places-product-limits`](.agents/skills/places-product-limits/)               |
+| Tests (any package)                                   | [`places-vitest`](.agents/skills/places-vitest/)                               |
+| New components / folder layout                        | [`typescript-project-structure`](.agents/skills/typescript-project-structure/) |
+| Services, DI, module boundaries                       | [`solid-typescript-design`](.agents/skills/solid-typescript-design/)           |
+| JSDoc / comments                                      | [`jsdoc-typescript-docs`](.agents/skills/jsdoc-typescript-docs/)               |
+| React structure / a11y / bundle issues                | [`react-doctor`](.agents/skills/react-doctor/)                                 |
 
 Cross-package changes (e.g. new DTO + BFF route + UI): read
 [`ARCHITECTURE.md`](.agents/docs/ARCHITECTURE.md) and every affected skill.
@@ -179,13 +179,13 @@ A change is complete when:
 4. `/places-verify` was run when the change is merge-ready, or you explicitly report what was skipped and why.
 5. Product limits, README, or ARCHITECTURE were updated if behavior or contracts changed.
 
-| Touched area | Minimum verification |
-| ------------ | -------------------- |
-| `places-core` | `pnpm --filter places-core test` + `build` |
-| `apps/api` | above + `pnpm --filter api test` |
-| `apps/web` | colocated Vitest for changed paths, or full `pnpm --filter web test` |
-| React UI structure | also `pnpm doctor:full` |
-| Any merge-ready claim | `pnpm check` + `pnpm build` |
+| Touched area          | Minimum verification                                                 |
+| --------------------- | -------------------------------------------------------------------- |
+| `places-core`         | `pnpm --filter places-core test` + `build`                           |
+| `apps/api`            | above + `pnpm --filter api test`                                     |
+| `apps/web`            | colocated Vitest for changed paths, or full `pnpm --filter web test` |
+| React UI structure    | also `pnpm doctor:full`                                              |
+| Any merge-ready claim | `pnpm check` + `pnpm build`                                          |
 
 - Do not claim a check passed unless it was actually run and passed.
 - If verification cannot be completed, clearly state what was not run and why.

@@ -26,11 +26,11 @@ const SEARCH_HEADERS = {
   Origin: ALLOWED_ORIGIN,
 };
 
-const FORBIDDEN_TYPE = /\/forbidden$/;
-const NOT_FOUND_TYPE = /\/not-found$/;
-const METHOD_NOT_ALLOWED_TYPE = /\/method-not-allowed$/;
-const PAYLOAD_TOO_LARGE_TYPE = /\/payload-too-large$/;
-const BAD_REQUEST_TYPE = /\/bad-request$/;
+const FORBIDDEN_TYPE = /\/forbidden$/u;
+const NOT_FOUND_TYPE = /\/not-found$/u;
+const METHOD_NOT_ALLOWED_TYPE = /\/method-not-allowed$/u;
+const PAYLOAD_TOO_LARGE_TYPE = /\/payload-too-large$/u;
+const BAD_REQUEST_TYPE = /\/bad-request$/u;
 
 function httpTestConfig(overrides: Partial<ApiConfig> = {}): ApiConfig {
   return testConfig({
@@ -275,7 +275,7 @@ describe("createRequestListener HTTP contract", () => {
         await expect(response.json()).resolves.toMatchObject({
           detail: message,
           status,
-          type: expect.stringMatching(new RegExp(`${typeSuffix}$`)),
+          type: expect.stringMatching(new RegExp(`${typeSuffix}$`, "u")),
         });
       });
     },

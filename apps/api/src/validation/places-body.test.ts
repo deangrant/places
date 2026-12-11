@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { assert, describe, expect, it } from "vitest";
 import {
   validatePlaceExportBody,
   validatePlaceSearchCriteria,
@@ -11,10 +11,9 @@ describe("validatePlaceSearchCriteria", () => {
       countryCode: "us",
     });
     expect(result.ok).toBe(true);
-    if (result.ok) {
-      expect(result.value.categoryId).toBe("coffee-shops");
-      expect(result.value.countryCode).toBe("US");
-    }
+    assert(result.ok);
+    expect(result.value.categoryId).toBe("coffee-shops");
+    expect(result.value.countryCode).toBe("US");
   });
 
   it("rejects an unknown categoryId with a field error", () => {
@@ -23,13 +22,12 @@ describe("validatePlaceSearchCriteria", () => {
       countryCode: "us",
     });
     expect(result.ok).toBe(false);
-    if (!result.ok) {
-      expect(result.problem.status).toBe(422);
-      expect(result.problem.type).toContain("/validation");
-      expect(result.problem.errors?.categoryId[0]).toContain(
-        "unknown category id",
-      );
-    }
+    assert(!result.ok);
+    expect(result.problem.status).toBe(422);
+    expect(result.problem.type).toContain("/validation");
+    expect(result.problem.errors?.categoryId[0]).toContain(
+      "unknown category id",
+    );
   });
 
   it("rejects unsupported OSM tag keys", () => {
@@ -39,11 +37,10 @@ describe("validatePlaceSearchCriteria", () => {
       osmTagValue: "x",
     });
     expect(result.ok).toBe(false);
-    if (!result.ok) {
-      expect(result.problem.errors?.osmTagKey[0]).toContain(
-        "unsupported OSM tag key",
-      );
-    }
+    assert(!result.ok);
+    expect(result.problem.errors?.osmTagKey[0]).toContain(
+      "unsupported OSM tag key",
+    );
   });
 
   it("omits empty and whitespace-only optional strings", () => {
@@ -54,12 +51,11 @@ describe("validatePlaceSearchCriteria", () => {
       nameContains: "\t",
     });
     expect(result.ok).toBe(true);
-    if (result.ok) {
-      expect(result.value).toEqual({ countryCode: "US" });
-      expect(result.value).not.toHaveProperty("brand");
-      expect(result.value).not.toHaveProperty("city");
-      expect(result.value).not.toHaveProperty("nameContains");
-    }
+    assert(result.ok);
+    expect(result.value).toEqual({ countryCode: "US" });
+    expect(result.value).not.toHaveProperty("brand");
+    expect(result.value).not.toHaveProperty("city");
+    expect(result.value).not.toHaveProperty("nameContains");
   });
 
   it("rejects free-text fields longer than 200 characters", () => {
@@ -68,12 +64,11 @@ describe("validatePlaceSearchCriteria", () => {
       nameContains: "a".repeat(201),
     });
     expect(result.ok).toBe(false);
-    if (!result.ok) {
-      expect(result.problem.status).toBe(422);
-      expect(result.problem.errors?.nameContains[0]).toBe(
-        "must be at most 200 characters",
-      );
-    }
+    assert(!result.ok);
+    expect(result.problem.status).toBe(422);
+    expect(result.problem.errors?.nameContains[0]).toBe(
+      "must be at most 200 characters",
+    );
   });
 
   it("rejects id fields longer than 64 characters", () => {
@@ -82,11 +77,10 @@ describe("validatePlaceSearchCriteria", () => {
       countryCode: "us",
     });
     expect(result.ok).toBe(false);
-    if (!result.ok) {
-      expect(result.problem.errors?.categoryId[0]).toBe(
-        "must be at most 64 characters",
-      );
-    }
+    assert(!result.ok);
+    expect(result.problem.errors?.categoryId[0]).toBe(
+      "must be at most 64 characters",
+    );
   });
 
   it.each([
@@ -111,10 +105,9 @@ describe("validatePlaceSearchCriteria", () => {
   ])("rejects $name", ({ body, field, message }) => {
     const result = validatePlaceSearchCriteria(body);
     expect(result.ok).toBe(false);
-    if (!result.ok) {
-      expect(result.problem.status).toBe(422);
-      expect(result.problem.errors?.[field]?.[0]).toBe(message);
-    }
+    assert(!result.ok);
+    expect(result.problem.status).toBe(422);
+    expect(result.problem.errors?.[field]?.[0]).toBe(message);
   });
 });
 
@@ -128,12 +121,11 @@ describe("validatePlaceExportBody", () => {
       geometryType: "POINT",
     });
     expect(result.ok).toBe(false);
-    if (!result.ok) {
-      expect(result.problem.status).toBe(422);
-      expect(result.problem.errors?.categoryId[0]).toContain(
-        "unknown category id",
-      );
-    }
+    assert(!result.ok);
+    expect(result.problem.status).toBe(422);
+    expect(result.problem.errors?.categoryId[0]).toContain(
+      "unknown category id",
+    );
   });
 
   it.each([
@@ -168,10 +160,9 @@ describe("validatePlaceExportBody", () => {
   ])("rejects $name", ({ body, field, message }) => {
     const result = validatePlaceExportBody(body);
     expect(result.ok).toBe(false);
-    if (!result.ok) {
-      expect(result.problem.status).toBe(422);
-      expect(result.problem.errors?.[field]?.[0]).toBe(message);
-    }
+    assert(!result.ok);
+    expect(result.problem.status).toBe(422);
+    expect(result.problem.errors?.[field]?.[0]).toBe(message);
   });
 
   it("defaults includeRetailArea to false when omitted", () => {
@@ -180,9 +171,8 @@ describe("validatePlaceExportBody", () => {
       geometryType: "POLYGON",
     });
     expect(result.ok).toBe(true);
-    if (result.ok) {
-      expect(result.value.includeRetailArea).toBe(false);
-    }
+    assert(result.ok);
+    expect(result.value.includeRetailArea).toBe(false);
   });
 
   it("accepts includeRetailArea true", () => {
@@ -192,9 +182,8 @@ describe("validatePlaceExportBody", () => {
       includeRetailArea: true,
     });
     expect(result.ok).toBe(true);
-    if (result.ok) {
-      expect(result.value.includeRetailArea).toBe(true);
-    }
+    assert(result.ok);
+    expect(result.value.includeRetailArea).toBe(true);
   });
 
   it("rejects non-boolean includeRetailArea", () => {
@@ -204,10 +193,9 @@ describe("validatePlaceExportBody", () => {
       includeRetailArea: "yes",
     });
     expect(result.ok).toBe(false);
-    if (!result.ok) {
-      expect(result.problem.errors.includeRetailArea[0]).toBe(
-        "must be a boolean",
-      );
-    }
+    assert(!result.ok);
+    expect(result.problem.errors.includeRetailArea[0]).toBe(
+      "must be a boolean",
+    );
   });
 });
